@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Marvel Cinematic Universe Collection</title>
+  <meta name="description" content="Stream all MCU movies with a dark Marvel-inspired UI, search, filter by phase, and track your progress." />
+  <link rel="stylesheet" href="css/style.css" />
+  <script defer src="js/auth.js"></script>
+  <script defer src="js/app.js"></script>
+</head>
+<body>
+  <!-- Header is hidden until user is authenticated -->
+  <header class="site-header" id="siteHeader" style="display:none;">
+    <h1>Marvel Cinematic Universe Collection</h1>
+    <input type="text" id="searchInput" placeholder="Search movies..." />
+    <select id="phaseFilter">
+  <option value="all">All Phases</option>
+  <option value="1">Phase 1</option>
+  <option value="2">Phase 2</option>
+  <option value="3">Phase 3</option>
+  <option value="4">Phase 4</option>
+  <option value="5">Phase 5</option>
+</select>
+    <a href="admin.html" class="admin-link">Admin Panel</a>
+    <a href="watchlist.html" class="admin-link">Watchlist</a>
+<a href="#" id="logoutBtn" class="admin-link">Logout</a>
+
+
+  </header>
+
+  <main>
+    <section id="movieGrid" class="movie-grid"></section>
+  </main>
+
+  <footer class="site-footer">
+    <p>© 2026 Marvel Cinematic Universe Collection</p>
+  </footer>
+</body>
+</html>

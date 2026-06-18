@@ -1,0 +1,203 @@
+
+:root {
+  --bg-dark: hsl(210, 15%, 10%);
+  --text-light: hsl(0, 0%, 95%);
+  --marvel-red: hsl(0, 70%, 55%);
+  --marvel-blue: hsl(220, 70%, 55%);
+  --card-bg: rgba(255, 255, 255, 0.08);
+  --shadow: rgba(0, 0, 0, 0.5);
+  --transition-speed: 0.3s;
+}
+/* Light theme overrides */
+.light-theme {
+  --bg-dark: hsl(0, 0%, 95%);
+  --text-light: hsl(210, 15%, 10%);
+  --card-bg: rgba(0, 0, 0, 0.08);
+}
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--bg-dark);
+  color: var(--text-light);
+  line-height: 1.6;
+}
+header.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 2rem;
+  background: rgba(0,0,0,0.6);
+  backdrop-filter: blur(8px);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+header.site-header h1 {
+  font-size: 1.8rem;
+  color: var(--marvel-red);
+  margin-right: 2rem;
+}
+header.site-header input#searchInput {
+  padding: 0.5rem 1rem;
+  border: none;
+  border-radius: 4px;
+  background: rgba(255,255,255,0.1);
+  color: var(--text-light);
+  outline: none;
+  transition: background var(--transition-speed);
+}
+header.site-header input#searchInput:focus {
+  background: rgba(255,255,255,0.2);
+}
+header.site-header select {
+  padding: 0.5rem 1rem;
+  border: none;
+  border-radius: 4px;
+  background: rgba(255,255,255,0.1);
+  color: var(--text-light);
+  outline: none;
+  margin-left: 1rem;
+}
+header.site-header a.admin-link {
+  color: var(--marvel-blue);
+  text-decoration: none;
+  margin-left: 1rem;
+  font-weight: 600;
+}
+.movie-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1.5rem;
+  padding: 2rem;
+}
+.movie-card {
+  background: var(--card-bg);
+  border-radius: 12px;
+  overflow: hidden;
+  position: relative;
+  opacity: 0;
+  animation: fadeIn 0.5s ease forwards;
+  transition: transform var(--transition-speed), box-shadow var(--transition-speed);
+  backdrop-filter: blur(5px);
+}
+.movie-card:hover {
+  transform: translateY(-6px) scale(1.02);
+  box-shadow: 0 8px 20px var(--shadow);
+}
+.movie-card img {
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+}
+.movie-card .info {
+  padding: 0.75rem 1rem;
+}
+.movie-card .info h3 {
+  margin-bottom: 0.5rem;
+  color: var(--marvel-red);
+  font-size: 1.1rem;
+}
+.movie-card .info p {
+  font-size: 0.9rem;
+  margin: 0.2rem 0;
+}
+/* Favorites button */
+.fav-btn {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  background: rgba(0,0,0,0.5);
+  border: none;
+  border-radius: 50%;
+  width: 30px;
+  height: 30px;
+  color: var(--marvel-blue);
+  font-size: 1.2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background var(--transition-speed);
+}
+.fav-btn:hover {
+  background: rgba(0,0,0,0.7);
+}
+/* Movie detail page styles */
+.movie-detail {
+  max-width: 900px;
+  margin: 2rem auto;
+  padding: 1rem;
+  background: var(--card-bg);
+  border-radius: 12px;
+  backdrop-filter: blur(8px);
+}
+.movie-detail img.banner {
+  width: 100%;
+  max-height: 450px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+.movie-detail .meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+.movie-detail .meta div {
+  flex: 1 1 200px;
+}
+.movie-detail .description {
+  margin: 1rem 0;
+}
+.movie-detail .cast-list {
+  list-style: none;
+  padding: 0;
+}
+.movie-detail .cast-list li {
+  margin: 0.2rem 0;
+}
+.movie-detail video {
+  width: 100%;
+  max-height: 500px;
+  margin-top: 1rem;
+  border-radius: 8px;
+}
+.next-btn {
+  display: inline-block;
+  margin-top: 1rem;
+  padding: 0.6rem 1.2rem;
+  background: var(--marvel-red);
+  color: var(--text-light);
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background var(--transition-speed);
+}
+.next-btn:hover {
+  background: var(--marvel-blue);
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+footer.site-footer {
+  text-align: center;
+  padding: 1rem;
+  background: rgba(0,0,0,0.6);
+  color: var(--text-light);
+  margin-top: 2rem;
+}
+@media (max-width: 600px) {
+  header.site-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  header.site-header h1 {
+    margin-bottom: 0.5rem;
+  }
+}

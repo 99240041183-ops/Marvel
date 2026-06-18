@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login – MCU Collection</title>
+  <meta name="description" content="Login to access the Marvel Cinematic Universe Collection streaming site." />
+  <link rel="stylesheet" href="css/style.css" />
+  <script defer src="js/login.js"></script>
+</head>
+<body>
+  <main class="login-container">
+    <h1>Marvel MCU Collection</h1>
+    <form id="loginForm">
+      <label for="username">Username</label>
+      <input type="text" id="username" name="username" required />
+      <label for="password">Password</label>
+      <input type="password" id="password" name="password" required />
+      <button type="submit" class="next-btn">Login</button>
+      <p id="errorMsg" style="color:var(--marvel-red);margin-top:0.5rem;display:none;">Invalid credentials</p>
+    </form>
+  </main>
+</body>
+</html>
